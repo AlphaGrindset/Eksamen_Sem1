@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Skarntyden Robin Hood</title>
+    <link rel="stylesheet" href="css/style.css">
 
-   <script type="application/ld+json">
+    <!-- Her er vores Structured Data, hjælper google med at give information i dens søgemaskine når hjemmesiden popper op -->
+   <script type="application/ld+json"> 
 {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -35,8 +37,50 @@
 }
 </script>
 
+<!-- her linkes til javascript. Defer betyder den kommer til sidst -->
+<script src="js/app.js" defer></script>
+
 </head>
 <body>
-    
+
+    <header class="hero">
+        <video autoplay muted loop id="background_video">
+        <source src="https://images-ext-1.discordapp.net/external/oIyc8dSubH0iP-5rMhXbffExkq5g35ZbkJI0vVi21ws/https/static.klipy.com/ii/39f2394ae36df6e199be9eb7c9fa1012/90/e6/VnleZZKzai4di.mp4" type="video/mp4">
+        </video>
+        <a href="https://mhe.dk/" class="mhe_logo"><img src="https://mhe.dk/wp-content/uploads/2025/11/logo-neg.svg" alt="Logoet af Musikhuset Esbjerg"></a> <!-- Musikhuset -->
+        <a href="https://eatskarntyden.dk/" class="eats_logo"><img src="https://eatskarntyden.dk/wp-content/uploads/2017/10/logo.png" alt="Logoet af Skarntyden Amatør teater"></a> <!-- Skarntyden -->
+        <h1>ROBIN HOOD</h1>
+        <h2>En fantastik teateroplevelse i Esbjerg</h2>
+        <h3>Optrædes i Esbjerg Musikhus i vinterferien 2027</h3>
+        <button>Køb Billet</button>
+        <p>V V V V V V</p>
+    </header>
+
+    <nav>
+        <ul class="nav_header">
+            <li class="nav_list"><a href="#information">Forestilling</a></li>
+            <li class="nav_list"><a href="">Praktisk Information</a></li>
+            <li class="nav_list"><a href="">Find Vej</a></li>
+            <li class="nav_list"><a href="">Om Skarntyden</a></li>
+        </ul>
+
+    </nav>
+
+    <main>
+        <section class="information">
+
+
+        </section>
+    </main>
+
+    <footer class="footer">
+
+    </footer>
+
+    <div class="popup">
+        billetsalg
+        knap til billetkøb
+    </div>
+
 </body>
 </html>
