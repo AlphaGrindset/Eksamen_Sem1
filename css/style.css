@@ -9,7 +9,7 @@
     --color_light: #ededed;
     --color_dark: #303030;
 
-    --size_12col: 1200px;
+    --size_12col: 83vw; /* 1200px */
     --size_full: 100%;
 }
 
@@ -26,6 +26,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    height: 90vh;
 }
 
 .hero * {
@@ -35,7 +36,7 @@
 .hero video {
     position: absolute;
     width: var(--size_full);
-    height: 650px;
+    height: 90vh; /* skal måske ændres, finder ud af det */
     object-fit: cover;
     filter: brightness(30%) saturate(140%);
     z-index: -1;
@@ -59,12 +60,12 @@
 }
 
 .hero h1 {
-    margin-top: 225px;
-    font-size: 125px;
+    margin-top: 15.6vw;
+    font-size: 8.7vw;
 }
 
 .hero h2 {
-    font-size: 50px;
+    font-size: 3.5vw;
 }
 
 .hero p {
@@ -77,27 +78,98 @@
 
     font-family: Arial, Helvetica, sans-serif;
     font-weight: 900;
-    font-size: 40px;
-    word-spacing: 200px;
+    font-size: 5vw; /* vw er viewmodel width, altså bredden på siden */
+    word-spacing: 14vw;
 
     margin-top: 60px;
+    bottom: 0;
 }
 
-/* NÆSTE SEKTION */
+/* NAVIGATION SEKTION */
+
+nav {
+    width: var(--size_full);
+    height: 60px;
+    position: sticky;
+    top: 0;
+    background-color: var(--color_brown);
+    display: flex;
+    justify-content: center;
+    align-content: center;
+}
+
+.nav_header {
+    width: var(--size_12col);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-content: center;
+
+}
+
+.nav_list {
+    list-style-type: none;
+}
+
+.nav_list a {
+    text-decoration: none;
+    font-size: 20px;
+}
+
+.nav_list a:hover {
+    text-decoration: underline;
+}
+/* INFORMATION SEKTION */
 
 .information {
     width: var(--size_full);
-    height: 400px;
+    height: 90vh;
+    background-color: var(--color_beige);
+    display: flex;
+    justify-content: center;
 }
+
+.information_box {
+    width: var(--size_12col);
+    display: flex;
+    flex-direction: row;
+}
+
+.information_box_left {
+    width: calc(var(--size_12col)/2); /* calc gør at jeg kan nedskalere med matematik */
+
+}
+
+.information_box_right {
+    width: calc(var(--size_12col)/2);
+
+}
+
+.ticket {
+    width: 400px;
+    background-color: var(--color_green);
+}
+
+/* EXPLAINER SEKTION */
+
+/* PRACTICALINFO SEKTION */
+
+/* LOCATION SEKTION */
+
+/* MHE SEKTION */
+
+/* SKARNTYDEN SEKTION */
+
+/* GALLERY SEKTION */
 
 /* pop up */
 .popup {
     width: var(--size_full);
     background-color: #2e5236;
-    height: 70px;
+    height: 10vh;
     position: fixed;
     z-index: 999;
-    bottom: 0px;
+    bottom: -10vh;
 }
 
 /* Her er animationer. Her specifikt til vores pile */

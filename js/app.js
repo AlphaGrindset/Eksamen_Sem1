@@ -1,19 +1,24 @@
 
-
 //Her sætter vi en værdi vi bruger senere, samt definere hvor vores popup er i html
 var scrollval = 0;
 const popup = document.querySelector('.popup');
+
+//Her får vi værdien på kassen der indeholder
+const billet = document.querySelector('.information');
+var rect = billet.getBoundingClientRect();
+//console.log(rect.top, rect.right, rect.bottom, rect.left);
 
 //Vi kigger nu efter hvornår en bruger scroller
 window.addEventListener('scroll', () => {
 
 //Hvis de scroller opad, altså den y værdi vi har gemt er større end den y vi får
-  if(scrollval > window.scrollY) { //scroll up
+//HVIS dette ikke virker med responsive design, skal den omsættes til rm
+if(scrollval > window.scrollY) { //scroll up
   
 //så animere vi
 const animationOut = popup.animate(
 [
-  { transform: "translateY(100px)"},
+  { transform: "translateY(9vh)"},
 ], {
   easing: 'ease',
   duration: 2000,
@@ -25,7 +30,7 @@ const animationOut = popup.animate(
 //hvis y er højere end sidst gemt, har vi scrollet ned, og derfor fjerne vi popup
     const animationIn = popup.animate( 
 [
-  { transform: "translateY(0px)" },
+  { transform: "translateY(-9vh)" },
 ], {
   easing: 'ease',
   duration: 2000,
