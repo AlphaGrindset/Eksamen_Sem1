@@ -13,10 +13,26 @@
     --size_full: 100%;
 }
 
+/* Her ligger alle CSS animationer. */
+
+@keyframes hero_up {
+  0%   {opacity: 0; top:50vw;}
+  100% {opacity: 1; top:9vw;}
+}
+
+@keyframes background_left {
+  0%   {transform: translateX(0%);}
+  100% {transform: translateX(-100%);}
+}
+
 /* Stjernen betyder "alle", hvilket påvirker alle elementer. */
 * {
     padding: 0;
     margin: 0;
+}
+
+body {
+    overflow-x: hidden;
 }
 
 /* HERO SEKTION */
@@ -27,19 +43,65 @@
     flex-direction: column;
     align-items: center;
     height: 90vh;
+    clip-path: fill-box;
 }
 
 .hero * {
-    color: var(--color_light) ;
+    color: var(--color_darkgreen) ;
 }
 
+/*
 .hero video {
     position: absolute;
     width: var(--size_full);
-    height: 90vh; /* skal måske ændres, finder ud af det */
+    height: 90vh;
     object-fit: cover;
     filter: brightness(30%) saturate(140%);
     z-index: -1;
+} */
+
+.hero_background {
+    position: absolute;
+    width: var(--size_full);
+    top: -7vw;
+    object-fit:cover;
+    z-index: -10;
+}
+
+.hero_background_moving {
+    position: absolute;
+    width: calc(var(--size_full)*2);
+    left: 0%;
+    top: -0vw;
+    object-fit:cover;
+    z-index: -15;
+
+    animation-name: background_left;
+    animation-duration: 60s;
+    animation-iteration-count: 3;
+    animation-timing-function: linear; /* Find a way to reduce lag */
+}
+
+.hero_robin {
+    height: 35vw;
+    position: absolute;
+    left: 3vw;
+    top: 9vw;
+    z-index: -5;
+
+    animation-name: hero_up;
+    animation-duration: 1.5s;
+}
+
+.hero_sheriff {
+    height: 35vw;
+    position: absolute;
+    right: 4vw;
+    top: 9vw;
+    z-index: -5;
+
+    animation-name: hero_up;
+    animation-duration: 1.5s;
 }
 
 .hero a {
@@ -48,7 +110,7 @@
 }
 
 .hero a img {
-    height: 50px;
+    height: 3.5vw;
 }
 
 .eats_logo {
@@ -60,12 +122,23 @@
 }
 
 .hero h1 {
-    margin-top: 15.6vw;
-    font-size: 8.7vw;
+    margin-top: 10.6vw;
+    font-size: 11vw;
+    font-family: "Pirata One", system-ui;
+    letter-spacing: 10px;
+    text-shadow: 4px 4px #303030;
 }
 
 .hero h2 {
-    font-size: 3.5vw;
+    font-size: 2.5vw;
+    color: var(--color_dark);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.hero h3 {
+    font-size: 1.5vw;
+    color: var(--color_dark);
+    font-family: Georgia, 'Times New Roman', Times, serif;
 }
 
 .hero p {
@@ -80,9 +153,29 @@
     font-weight: 900;
     font-size: 5vw; /* vw er viewmodel width, altså bredden på siden */
     word-spacing: 14vw;
+    color: var(--color_light);
 
-    margin-top: 60px;
+    margin-top: 80px;
     bottom: 0;
+}
+
+.hero button {
+    background-color: var(--color_red);
+    color: var(--color_light);
+    width: 20vw;
+    border: 3px solid #4e1200;
+    border-radius: 0.5vw;
+    font-size: 3vw;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: 700;
+    margin-top: 2vw;
+    padding: 2vw;
+}
+
+.hero button:hover {
+    cursor:pointer;
+    background-color:#c73508;
+    
 }
 
 /* NAVIGATION SEKTION */
