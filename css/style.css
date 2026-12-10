@@ -22,7 +22,7 @@
 
 @keyframes background_left {
   0%   {transform: translateX(0%);}
-  100% {transform: translateX(-100%);}
+  100% {transform: translateX(-50%);}
 }
 
 /* Stjernen betyder "alle", hvilket påvirker alle elementer. */
@@ -33,6 +33,36 @@
 
 body {
     overflow-x: hidden;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+/* Her ligger generelle elementer der genbruges */
+
+.plain_title {
+    font-family: "Pirata One", system-ui;
+    
+    font-size: calc(20px + 2vw);
+    text-transform: uppercase;
+
+    color: var(--color_darkgreen);
+    letter-spacing: 0.2vw;
+    text-shadow: 0.15vw 0.15vw #303030;
+    border-bottom: 2px solid var(--color_brown);
+}
+
+.plain_text {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: calc(14px + 0.3vw);
+}
+
+.plain_button {
+    background-color: var(--color_red);
+    color: var(--color_light);
+    border-radius: 0.5vw;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: center;
 }
 
 /* HERO SEKTION */
@@ -42,7 +72,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    height: 90vh;
+    height: 45vw;
     clip-path: fill-box;
 }
 
@@ -125,8 +155,8 @@ body {
     margin-top: 10.6vw;
     font-size: 11vw;
     font-family: "Pirata One", system-ui;
-    letter-spacing: 10px;
-    text-shadow: 4px 4px #303030;
+    letter-spacing: 0.7vw;
+    text-shadow: 0.3vw 0.3vw #303030;
 }
 
 .hero h2 {
@@ -136,11 +166,15 @@ body {
 }
 
 .hero h3 {
-    font-size: 1.5vw;
+    font-size: calc(16px + 0.6vw);
+    word-wrap: break-word;
+    font-size: 2vw;
+    max-width: 50vw;
     color: var(--color_dark);
     font-family: Georgia, 'Times New Roman', Times, serif;
 }
 
+/*
 .hero p {
     position: relative;
     animation-name: UpDown;
@@ -151,18 +185,19 @@ body {
 
     font-family: Arial, Helvetica, sans-serif;
     font-weight: 900;
-    font-size: 5vw; /* vw er viewmodel width, altså bredden på siden */
+    font-size: 5vw;
     word-spacing: 14vw;
     color: var(--color_light);
 
     margin-top: 80px;
     bottom: 0;
-}
+} Har ikke brug for V V V scroll indikator */
 
 .hero button {
     background-color: var(--color_red);
     color: var(--color_light);
     width: 20vw;
+    height: 8vw;
     border: 3px solid #4e1200;
     border-radius: 0.5vw;
     font-size: 3vw;
@@ -170,6 +205,7 @@ body {
     font-weight: 700;
     margin-top: 2vw;
     padding: 2vw;
+    white-space: nowrap;
 }
 
 .hero button:hover {
@@ -189,6 +225,7 @@ nav {
     display: flex;
     justify-content: center;
     align-content: center;
+    z-index: 1000000;
 }
 
 .nav_header {
@@ -216,7 +253,7 @@ nav {
 
 .information {
     width: var(--size_full);
-    height: 90vh;
+    height: auto;
     background-color: var(--color_beige);
     display: flex;
     justify-content: center;
@@ -226,6 +263,7 @@ nav {
     width: var(--size_12col);
     display: flex;
     flex-direction: row;
+    margin: 40px 0;
 }
 
 .information_box_left {
@@ -233,27 +271,224 @@ nav {
 
 }
 
+.information_box_left h3 {
+    font-size: calc(16px + 1vw);
+    padding-bottom: 40px;
+    color: var(--color_brown);
+}
+
+.information_box_left p {
+    color: var(--color_brown);
+}
+
 .information_box_right {
     width: calc(var(--size_12col)/2);
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    flex-direction: row-reverse;
 
 }
 
 .ticket {
-    width: 400px;
+    width: calc((var(--size_12col)/12)*4);
     background-color: var(--color_green);
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.ticket h2 {
+    color: var(--color_light);
+    font-weight: 600;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--color_light);
+    width: 80%;
+    text-align: center;
+    font-size: calc(16px + 1vw);
+}
+
+.ticket p {
+    color: var(--color_light);
+    text-align: center;
+    padding: 10px;
+    font-size: calc(16px + 0.3vw);
+}
+
+.information_box_right_dates {
+    display: flex;
+    gap: 10px;
+}
+
+.ticket_date {
+    color: var(--color_light);
+    background-color: var(--color_darkgreen);
+    width: 60px;
+    height: 60px;
+    text-align: center;
+}
+
+.information_box_right_ticket {
+    padding: 20px 80px;
+    font-size: 25px;
+    margin-top: 20px;
+}
+
+.trailer {
+    padding-top: 40px;
+    width: 100%;
+    height: auto;
 }
 
 /* EXPLAINER SEKTION */
 
+.explainer {
+    width: var(--size_full);
+    height: auto;
+    background-color: var(--color_darkgreen);
+    color: var(--color_light);
+    display: flex;
+    justify-content: center;
+}
+
+.explainer_box {
+    width: var(--size_12col);
+    margin: 40px 0;
+}
+
 /* PRACTICALINFO SEKTION */
+
+.practicalinfo {
+    width: var(--size_full);
+    height: auto;
+    background-color: var(--color_beige);
+    color: var(--color_brown);
+    display: flex;
+    justify-content: center;
+}
+
+.practicalinfo_box {
+    width: var(--size_12col);
+    margin: 40px 0;
+}
 
 /* LOCATION SEKTION */
 
+.location {
+    width: var(--size_full);
+    height: auto;
+    background-color: var(--color_darkgreen);
+    color: var(--color_light);
+    display: flex;
+    justify-content: center;
+}
+
+.location_box {
+    width: var(--size_12col);
+    margin: 40px 0;
+}
+
 /* MHE SEKTION */
+
+.mhe {
+    width: var(--size_full);
+    height: auto;
+    background-color: var(--color_beige);
+    color: var(--color_darkgreen);
+    display: flex;
+    justify-content: center;
+    text-transform: uppercase;
+}
+
+.mhe_box {
+    width: var(--size_12col);
+    margin: 40px 0;
+}
+
+.mhe_box_content {
+    width: var(--width-12col);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    background-color: var(--color_light);
+}
+
+.mhe_box_content_box {
+    width: 50%;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.mhe_box_content_box h3 {
+    font-size: 24px;
+    color: var(--color_dark);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.mhe_box_content_box p {
+    font-size: 14px;
+    color: var(--color_dark);
+}
+
+.mhe_box_content_box_image {
+    background-color: var(--category-meats);
+    width: 50%;
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+}
+
+.mhe_image1 {
+    clip-path: polygon(23% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.mhe_image2 {
+    clip-path: polygon(0% 0%, 67% 0%, 100% 100%, 0% 100%);
+}
 
 /* SKARNTYDEN SEKTION */
 
+.skarntyden {
+    width: var(--size_full);
+    height: auto;
+    background-color: var(--color_darkgreen);
+    color: var(--color_light);
+    display: flex;
+    justify-content: center;
+}
+
+.skarntyden_box {
+    width: var(--size_12col);
+    margin: 40px 0;
+}
+
 /* GALLERY SEKTION */
+
+.gallery {
+    width: var(--size_full);
+    height: auto;
+    background-color: var(--color_beige);
+    display: flex;
+    justify-content: center;
+}
+
+/* FOOTER SEKTION */
+
+.footer {
+    width: var(--size_full);
+    height: 1000px;
+    height: auto;
+    background-color: var(--color_darkgreen);
+    color: var(--color_light);
+    display: flex;
+    justify-content: space-around;
+}
 
 /* pop up */
 .popup {
@@ -279,7 +514,11 @@ nav {
 
 /* Small devices (portrait tablets and large phones, 600px and up) */
 @media only screen and (min-width: 600px) {
-
+    /* virker ikk?
+    :root {
+        --size_12col: 100vw()
+    }
+        */ 
 }
 
 /* Medium devices (landscape tablets, 768px and up) */
