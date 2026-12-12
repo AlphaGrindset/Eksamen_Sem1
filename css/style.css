@@ -167,9 +167,13 @@ html {
 }
 
 .hero h2 {
-    font-size: 2.5vw;
+    font-size: calc(16px + 0.9vw);
     color: var(--color_dark);
     font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.hero_short_text {
+        display: none;
 }
 
 .hero h3 {
@@ -340,9 +344,19 @@ nav {
 }
 
 .information_box_right_ticket {
-    padding: 20px 80px;
+    padding: 20px calc(40px + 2vw);
     font-size: 25px;
     margin-top: 20px;
+    border: 0;
+}
+
+.information_box_right_ticket:hover {
+    cursor:pointer;
+    background-color:#c73508;
+}
+
+.information_box_right_ticket svg {
+    width: 20px;
 }
 
 .trailer {
@@ -437,6 +451,7 @@ nav {
     text-align: center;
     font-weight: 900;
     overflow-wrap: break-word;
+    hyphens: manual;
     width: 20vw;
 }
 
@@ -459,6 +474,8 @@ nav {
 
 .location_box h2 {
     margin-bottom: 20px;
+    border-bottom: none;
+    color: var(--color_light);
 }
 
 .location_box_box {
@@ -523,14 +540,13 @@ nav {
     flex-wrap: wrap;
     justify-content: center;
     background-color: var(--color_light);
+    margin: 20px 0;
 }
 
 .mhe_box_content_box {
-    width: 50%;
+    width: 100%;
     height: 300px;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
+    padding: 10px;
 }
 
 .mhe_box_content_box h3 {
@@ -547,18 +563,24 @@ nav {
 
 .mhe_box_content_box_image {
     background-color: var(--category-meats);
-    width: 50%;
-    height: 300px;
+    width: auto;
+    height: 100%;
     background-size: cover;
     background-position: center;
 }
 
 .mhe_image1 {
     clip-path: polygon(23% 0%, 100% 0%, 100% 100%, 0% 100%);
+    shape-outside: polygon(23% 0%, 100% 0%, 100% 100%, 0% 100%);
+    shape-margin: 5px;
+    float: right;
 }
 
 .mhe_image2 {
     clip-path: polygon(0% 0%, 67% 0%, 100% 100%, 0% 100%);
+    shape-outside: polygon(0% 0%, 67% 0%, 100% 100%, 0% 100%);
+    shape-margin: 5px;
+    float: left;
 }
 
 /* SKARNTYDEN SEKTION */
@@ -595,6 +617,34 @@ nav {
     background-color: var(--color_beige);
     display: flex;
     justify-content: center;
+    padding-bottom: 40px;
+}
+
+/* https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Overflow/Carousels */
+.gallery ul {
+  width: 100vw;
+  height: 45vw;
+  padding: 20px;
+  display: flex;
+  gap: 4vw;
+
+  overflow-x: scroll;
+  scroll-snap-type: x mandatory;
+}
+
+.gallery ul li {
+  list-style-type: none;
+
+  flex: 0 0 100%;
+
+  scroll-snap-align: center;
+  display: flex;
+  justify-content: center;
+}
+
+.gallery ul li img {
+    width: auto;
+
 }
 
 /* FOOTER SEKTION */
@@ -612,6 +662,7 @@ nav {
 .footer_box {
     display: flex;
     flex-direction: column;
+    margin: 80px 0;
 }
 
 .footer_box * {
@@ -635,6 +686,23 @@ nav {
 
 .footer_box_title {
     font-weight: 700;
+}
+
+.footer_box button {
+    border: 0;
+    font-size: 20px;
+    padding: 20px 155px 20px 40px;
+}
+
+.footer_box button:hover {
+    cursor:pointer;
+    background-color:#c73508;
+}
+
+.footer_box button svg {
+    width: 22px;
+    vertical-align: text-bottom;
+    margin-bottom: 0;
 }
 
 .disclaimer {
@@ -682,12 +750,17 @@ nav {
     margin-top: 1vh;
     padding: 2vh;
     white-space: nowrap;
+    border: none;
 }
 
 .popup button:hover {
     cursor:pointer;
     background-color:#c73508;
 
+}
+
+.popup button svg {
+    width: 16px;
 }
 
 .popup_title {
@@ -711,11 +784,75 @@ nav {
     }
         */
 
+    .information_box {
+        flex-direction: column;
+    }
+
+    .hero_short_text {
+        display: inline-block;
+        display: table;
+        margin: 0px auto 0px auto; 
+        padding:5px;font-size:20px;background-color:var(--color_beige);
+        border-radius: 1vw;
+    }
+
+    .hero_long_text {
+        display: none;
+    }
+
+    .hero h3 {
+        display: none;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .nav_header {
+        width: 95vw;
+    }
+
+    .information_box_left {
+        width: var(--size_full);
+    }
+
+    .information_box_right {
+        justify-content: center;
+    }
+
+    .ticket {
+        padding: 80px 16vw;
+    }
+
+    .information_box_right_dates {
+        flex-direction: column;
+    }
+
+    .information_box_right_dates div {
+        margin: 0 10vw;
+        padding: 0 10vw;
+    }
+
+    .ticket_date {
+        width: 20vw;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .ticket_date br {
+        display: none;
+    }
+
     .location_box_box {
         flex-direction: column;
     }
 
-    .information_box {
-        flex-direction: column;
+    .location_box_right {
+        display: flex;
+        justify-content: center;
     }
+
+
 }
