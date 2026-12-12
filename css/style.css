@@ -365,6 +365,17 @@ nav {
     height: auto;
 }
 
+/* VIDEO SEKTION */
+
+.video {
+    width: var(--size_full);
+    height: auto;
+    background-color: var(--color_beige);
+    display: flex;
+    justify-content: center;
+    padding-bottom: 40px;
+}
+
 /* EXPLAINER SEKTION */
 
 .explainer {
@@ -789,18 +800,15 @@ nav {
     }
 
     .hero_short_text {
-        display: inline-block;
+        /*
         display: table;
         margin: 0px auto 0px auto; 
-        padding:5px;font-size:20px;background-color:var(--color_beige);
+        padding:5px;font-size:20px;background-color:var(--color_beige); */
+        display: inline-block;
         border-radius: 1vw;
     }
 
     .hero_long_text {
-        display: none;
-    }
-
-    .hero h3 {
         display: none;
     }
 
