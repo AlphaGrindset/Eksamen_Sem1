@@ -41,6 +41,34 @@ const animationOut = popup.animate(
   scrollval = window.scrollY;
 });
 
+//her gør vi animationen til at stopped
+var element = document.getElementById("MOVINGBG");
+
+function myFunction(x) {
+  if (x.matches) { // If media query matches
+    element.classList.add("paused");
+    element.style.animationName = NaN
+    element.style.transform = 'translateX(-50%)';
+    element.style.mozTransform = 'translateX(-50%)';
+    element.style.msTransform = 'translateX(-50%)';
+    element.style.oTransform = 'translateX(-50%)';
+    
+  } else {
+    //element.classList.remove("paused"); //bedst IKKE at lade denne komme i gang igen
+  }
+}
+
+// Create a MediaQueryList object
+var x = window.matchMedia("(max-width: 768px)")
+
+// Call listener function at run time
+myFunction(x);
+
+// Attach listener function on state changes
+x.addEventListener("change", function() {
+  myFunction(x);
+});
+
 
 /* js fra vores recipe site til måske senere
 

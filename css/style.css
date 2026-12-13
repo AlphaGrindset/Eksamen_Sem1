@@ -44,7 +44,7 @@ html {
 /* Her ligger generelle elementer der genbruges */
 
 .plain_title {
-    font-family: "Pirata One", system-ui;
+    /* font-family: "Pirata One", system-ui; */
     letter-spacing: 0.2vw;
     margin-bottom: 20px;
     padding-bottom: 20px;
@@ -70,6 +70,13 @@ html {
     font-weight: 700;
     white-space: nowrap;
     text-align: center;
+}
+
+.paused {
+    -webkit-animation-play-state:paused!important;;
+    -moz-animation-play-state:paused!important;;
+    -o-animation-play-state:paused!important;; 
+    animation-play-state:paused!important;
 }
 
 /* HERO SEKTION */
@@ -295,6 +302,7 @@ nav {
 
 .information_box_right {
     width: calc(var(--size_12col)/2);
+    float: right;
     display: flex;
     justify-content: right;
     align-items: center;
@@ -326,8 +334,9 @@ nav {
 .ticket p {
     color: var(--color_light);
     text-align: center;
-    padding: 10px;
+    padding: 20px;
     font-size: calc(16px + 0.3vw);
+    line-height: 30px;
 }
 
 .information_box_right_dates {
@@ -341,6 +350,7 @@ nav {
     width: 60px;
     height: 60px;
     text-align: center;
+    padding: 15px;
 }
 
 .information_box_right_ticket {
@@ -373,7 +383,12 @@ nav {
     background-color: var(--color_beige);
     display: flex;
     justify-content: center;
-    padding-bottom: 40px;
+    padding-bottom: 80px;
+}
+
+.video iframe {
+    height: 47vw;
+    width: 83vw;
 }
 
 /* EXPLAINER SEKTION */
@@ -426,7 +441,7 @@ nav {
 
 .practicalinfo_box {
     width: var(--size_12col);
-    margin: 40px 0;
+    margin: 40px 0 80px 0;
 }
 
 .practicalinfo_box h2 {
@@ -452,7 +467,7 @@ nav {
 
 .practicalinfo_box svg {
     width: 100%;
-    height: 10vw;
+    height: calc(20px + 5vw);
 }
 
 .practicalinfo_box ul li {
@@ -528,6 +543,11 @@ nav {
     list-style-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23808"><path d="M18 4c-4-1-6 3-6 3s-2-4-6-3-4 6-2 8l8 8 8-8c2-2 2-7-2-8z"></path></svg>');
 } */
 
+.location_box_right iframe {
+    width: 44vw;
+    height: 40vw;
+}
+
 /* MHE SEKTION */
 
 .mhe {
@@ -537,7 +557,7 @@ nav {
     color: var(--color_darkgreen);
     display: flex;
     justify-content: center;
-    text-transform: uppercase;
+    border-bottom: none;
 }
 
 .mhe_box {
@@ -550,13 +570,13 @@ nav {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    background-color: var(--color_light);
+    background-color: #ffffff;
     margin: 20px 0;
 }
 
 .mhe_box_content_box {
     width: 100%;
-    height: 300px;
+    height: calc(300px + 2vw);
     padding: 10px;
 }
 
@@ -570,11 +590,12 @@ nav {
 .mhe_box_content_box p {
     font-size: 14px;
     color: var(--color_dark);
+    margin-top: 5px;
 }
 
 .mhe_box_content_box_image {
-    background-color: var(--category-meats);
     width: auto;
+    max-width: 65%;
     height: 100%;
     background-size: cover;
     background-position: center;
@@ -592,6 +613,15 @@ nav {
     shape-outside: polygon(0% 0%, 67% 0%, 100% 100%, 0% 100%);
     shape-margin: 5px;
     float: left;
+}
+
+.mhe_image1_under {
+    display: none;
+    margin-top: 20px;
+}
+.mhe_image2_under {
+    display: none;
+    margin-top: 20px;
 }
 
 /* SKARNTYDEN SEKTION */
@@ -716,6 +746,10 @@ nav {
     margin-bottom: 0;
 }
 
+.footer_small_button {
+    display: none;
+}
+
 .disclaimer {
     width: var(--size_full);
     height: 1000px;
@@ -779,12 +813,6 @@ nav {
     margin-top: 1vh;
 }
 
-/* Her er animationer. Her specifikt til vores pile */
-@keyframes UpDown {
-  from {top: 10px ;}
-  to {top: 0px;}
-}
-
 /* Her starter vores Media Queries, altså responsive design, som gør hjemmesiden mindre på mindre skærme */
 
 /* Mobil Version */
@@ -795,8 +823,32 @@ nav {
     }
         */
 
+        html,body {
+            overflow-x: hidden;
+        }
+
+        .hero_background_moving {
+            transform: translateX(-50%);
+        }
+
+        .hero h2,.hero h3 {
+            font-size: calc(14px + 0.6vw);
+        }
+
+        /* need this fixed........
+    .hero {
+        min-height: 250px;
+    }
+
+    .hero_background {
+        object-fit: fill;
+        width: auto;
+        height: 2000px;
+    } */
+
     .information_box {
         flex-direction: column;
+        align-items: center;
     }
 
     .hero_short_text {
@@ -806,6 +858,7 @@ nav {
         padding:5px;font-size:20px;background-color:var(--color_beige); */
         display: inline-block;
         border-radius: 1vw;
+
     }
 
     .hero_long_text {
@@ -829,7 +882,12 @@ nav {
     }
 
     .ticket {
-        padding: 80px 16vw;
+        padding: 100px 16vw;
+        margin-top: 40px;
+    }
+
+    .ticket h2 {
+        font-size: 8vw;
     }
 
     .information_box_right_dates {
@@ -860,6 +918,72 @@ nav {
     .location_box_right {
         display: flex;
         justify-content: center;
+    }
+
+    .location_box_right iframe {
+        width: 84vw;
+        height: 70vw;
+    }
+
+    .location_box_left_box p {
+    max-width: calc(var(--size_12col) / 2);
+    }
+
+    .mhe_box_content_box {
+        height: auto;
+    }
+
+    .mhe_image1 {
+        display: none;
+    }
+
+    .mhe_image2 {
+        display: none;
+    }
+
+    .mhe_image1_under {
+        display: inline-block;
+    }
+
+    .mhe_image2_under {
+        display: inline-block;
+    }
+
+    .mhe_box_content_box_image {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    background-size: cover;
+    background-position: center;
+    }
+
+    .footer_box button {
+    border: 0;
+    font-size: calc(14px + 0.4vw);
+    padding: 1vw 6vw 1vw 6vw;
+    display: flex;
+    justify-content: center;
+    }
+
+    .footer_box button svg {
+    display: none;
+    }
+
+    .footer_small_button {
+    display: inline-block;
+    }
+
+    .footer_big_button {
+    display: none;
+    }
+
+    .popup div {
+        padding-left: 5px ;
+        padding-bottom: 5px;
+    }
+
+    .popup div p {
+        font-size: 14px;
     }
 
 
