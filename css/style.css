@@ -53,7 +53,7 @@ html {
     text-transform: uppercase;
     
     color: var(--color_darkgreen);
-    text-shadow: 0.15vw 0.15vw #303030;
+    text-shadow: 0.1vw 0.1vw #303030;
     border-bottom: 2px solid var(--color_brown);
 }
 
@@ -175,7 +175,7 @@ html {
 
 .hero h2 {
     font-size: calc(16px + 0.9vw);
-    color: var(--color_dark);
+    color: var(--color_brown);
     font-family: Georgia, 'Times New Roman', Times, serif;
 }
 
@@ -187,7 +187,7 @@ html {
     font-size: calc(16px + 0.6vw);
     word-wrap: break-word;
     max-width: 50vw;
-    color: var(--color_dark);
+    color: var(--color_brown);
     font-family: Georgia, 'Times New Roman', Times, serif;
 }
 
@@ -337,6 +337,7 @@ nav {
     padding: 20px;
     font-size: calc(16px + 0.3vw);
     line-height: 30px;
+    font-weight: 800;
 }
 
 .information_box_right_dates {
@@ -354,7 +355,7 @@ nav {
 }
 
 .information_box_right_ticket {
-    padding: 20px calc(40px + 2vw);
+    padding: 20px calc(80px + 2vw);
     font-size: 25px;
     margin-top: 20px;
     border: 0;
@@ -387,8 +388,8 @@ nav {
 }
 
 .video iframe {
-    height: 47vw;
-    width: 83vw;
+    height: 40vw;
+    width: 71vw;
 }
 
 /* EXPLAINER SEKTION */
@@ -411,7 +412,7 @@ nav {
 
 .explainer_box h2 {
     color: var(--color_light);
-    text-shadow: 0.15vw 0.15vw #303030;
+    text-shadow: 0.10vw 0.10vw #303030;
     border-bottom: 2px solid var(--color_light);
 }
 
@@ -577,7 +578,7 @@ nav {
 .mhe_box_content_box {
     width: 100%;
     height: calc(300px + 2vw);
-    padding: 10px;
+    padding: 30px;
 }
 
 .mhe_box_content_box h3 {
@@ -588,7 +589,7 @@ nav {
 }
 
 .mhe_box_content_box p {
-    font-size: 14px;
+    font-size: calc(14px + 0.05vw);
     color: var(--color_dark);
     margin-top: 5px;
 }
@@ -899,6 +900,10 @@ nav {
         padding: 0 10vw;
     }
 
+    .information_box_right_ticket {
+    padding: 20px calc(40px + 2vw);
+    }
+
     .ticket_date {
         width: 20vw;
         text-align: center;
@@ -957,12 +962,14 @@ nav {
     background-position: center;
     }
 
+    .mhe_box_content_box p {
+    font-size: 16px;
+    }
+
     .footer_box button {
     border: 0;
     font-size: calc(14px + 0.4vw);
     padding: 1vw 6vw 1vw 6vw;
-    display: flex;
-    justify-content: center;
     }
 
     .footer_box button svg {
@@ -970,7 +977,8 @@ nav {
     }
 
     .footer_small_button {
-    display: inline-block;
+    display: flex;
+    justify-content: center;
     }
 
     .footer_big_button {
@@ -986,5 +994,13 @@ nav {
         font-size: 14px;
     }
 
+}
 
+
+/* til giga pc versioner */
+@media only screen and (min-width: 1100px) { 
+    .mhe_box_content_box p {
+    font-size: calc(16px + 0.3vw);
+    
+}
 }
