@@ -123,7 +123,7 @@ html {
     animation-name: background_left;
     animation-duration: 60s;
     animation-iteration-count: 3;
-    animation-timing-function: linear; /* Find a way to reduce lag */
+    animation-timing-function: linear;
 }
 
 .hero_robin {

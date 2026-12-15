@@ -12,7 +12,6 @@ var rect = billet.getBoundingClientRect();
 window.addEventListener('scroll', () => {
 
 //Hvis de scroller opad, altså den y værdi vi har gemt er større end den y vi får
-//HVIS dette ikke virker med responsive design, skal den omsættes til rm
 if(scrollval > window.scrollY) { //scroll up
   
 //så animere vi
